@@ -160,3 +160,7 @@ Within a few seconds you should see `wake: code H-0001 posted`, followed by the 
 ## Not covered by tests
 
 GitHub sign-in has no automated test. `npm test` covers sign-in only in local test mode, which skips GitHub.
+
+## License
+
+MIT. See [LICENSE](LICENSE).
