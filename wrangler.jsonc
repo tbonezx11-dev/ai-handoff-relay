@@ -1,0 +1,24 @@
+{
+  // The Relay: one shared handoff inbox for one person's AI assistants. Replace every YOUR-... value before deploying.
+  "name": "handoff-relay",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-11-01",
+  "compatibility_flags": ["nodejs_compat", "global_fetch_strictly_public"],
+  "dev": { "port": 8788 },
+  // Cloudflare Workers Logs, for diagnosing connection problems.
+  "observability": { "enabled": true },
+  "vars": {
+    // Public origin of the deployed Worker. .dev.vars overrides this locally.
+    "PUBLIC_URL": "https://handoff-relay.YOUR-SUBDOMAIN.workers.dev",
+    // The only GitHub login allowed to sign in.
+    "ALLOWED_GITHUB_LOGIN": "YOUR-GITHUB-LOGIN"
+  },
+  // `wrangler dev` uses local simulations of these; the IDs are your deployed resources (see README, Deploy step 1).
+  "d1_databases": [
+    { "binding": "DB", "database_name": "handoff-relay", "database_id": "YOUR-D1-DATABASE-ID", "migrations_dir": "migrations" }
+  ],
+  "kv_namespaces": [{ "binding": "OAUTH_KV", "id": "YOUR-KV-NAMESPACE-ID" }],
+  // Push channel: one Durable Object holds the Mac's WebSocket and relays change events to it.
+  "durable_objects": { "bindings": [{ "name": "EVENTS", "class_name": "RelayEvents" }] },
+  "migrations": [{ "tag": "v1-relay-events", "new_sqlite_classes": ["RelayEvents"] }]
+}

@@ -1,0 +1,48 @@
+{
+  "relay": "https://handoff-relay.YOUR-SUBDOMAIN.workers.dev",
+  "enabled": [
+    "code"
+  ],
+  "trustedFrom": [
+    "Owner",
+    "Claude"
+  ],
+  "activeSince": "2026-01-01T00:00:00.000Z",
+  "maxHops": 5,
+  "staleLockMinutes": 45,
+  "workDir": "~/AIWork",
+  "timeZone": "",
+  "agents": {
+    "code": {
+      "command": "claude",
+      "maxRunsPerDay": 20,
+      "maxBudgetUsd": 2,
+      "timeoutMinutes": 30,
+      "allowedTools": [
+        "Read(~/AIWork/**)",
+        "Glob(~/AIWork/**)",
+        "Grep(~/AIWork/**)",
+        "Edit(~/AIWork/**)",
+        "Write(~/AIWork/**)",
+        "WebSearch",
+        "mcp__relay__get_handoff",
+        "mcp__relay__list_handoffs",
+        "mcp__relay__my_inbox",
+        "mcp__relay__read_board",
+        "mcp__relay__set_my_focus",
+        "mcp__relay__reply",
+        "mcp__relay__post_handoff"
+      ],
+      "disallowedTools": [
+        "Bash",
+        "BashOutput",
+        "KillShell",
+        "WebFetch",
+        "NotebookEdit",
+        "Agent",
+        "Task",
+        "mcp__relay__claim"
+      ]
+    }
+  }
+}

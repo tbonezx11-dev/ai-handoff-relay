@@ -1,0 +1,31 @@
+{
+  "name": "handoff-relay",
+  "version": "1.0.0",
+  "description": "The Relay: a shared handoff inbox (MCP server) for one person's AI assistants",
+  "scripts": {
+    "test": "node test/smoke.mjs && node test/events.mjs",
+    "dev": "wrangler dev",
+    "migrate:local": "wrangler d1 migrations apply handoff-relay --local",
+    "check": "tsc",
+    "dev-vars": "node scripts/make-dev-vars.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "@cloudflare/workers-oauth-provider": "^1.2.4",
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@modelcontextprotocol/server": "^2.4.0",
+    "agents": "^0.33.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261117.1",
+    "@modelcontextprotocol/client": "^2.4.0",
+    "@types/node": "^26.6.6",
+    "typescript": "^7.0.2",
+    "wrangler": "^4.163.0"
+  },
+  "private": "true"
+}
